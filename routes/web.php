@@ -8,9 +8,7 @@ use App\Http\Controllers\PatientController;
 use App\Http\Controllers\QueueController;
 use Illuminate\Support\Facades\Route;
 
-// ======================================================
 // AUTH
-// ======================================================
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
@@ -20,17 +18,15 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout')
     ->middleware('auth');
 
-// ======================================================
+
 // PROTECTED ROUTES
-// ======================================================
 Route::middleware('auth')->group(function () {
 
     // Dashboard - ALL roles
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-    // ======================================================
+    
     // ADMIN ONLY
-    // ======================================================
     Route::middleware('role:admin')->group(function () {
         // Doctor management - static routes first
         Route::get('/doctors/create', [DoctorController::class, 'create'])->name('doctors.create');
@@ -39,15 +35,11 @@ Route::middleware('auth')->group(function () {
             ->name('doctors.toggle-availability');
     });
 
-    // ======================================================
     // ALL ROLES - view doctors
-    // ======================================================
     Route::get('/doctors', [DoctorController::class, 'index'])->name('doctors.index');
     Route::get('/doctors/{doctor}', [DoctorController::class, 'show'])->name('doctors.show');
 
-    // ======================================================
     // ADMIN + RECEPTIONIST ONLY
-    // ======================================================
     Route::middleware('role:admin,receptionist')->group(function () {
 
         // Patient management - static routes first
@@ -71,26 +63,19 @@ Route::middleware('auth')->group(function () {
         Route::patch('/queue/{queue}/skip', [QueueController::class, 'skip'])->name('queue.skip');
     });
 
-    // ======================================================
     // ALL ROLES - view patients
-    // ======================================================
     Route::get('/patients', [PatientController::class, 'index'])->name('patients.index');
     Route::get('/patients/{patient}', [PatientController::class, 'show'])->name('patients.show');
 
-    // ======================================================
+    
     // ALL ROLES - view appointments
-    // ======================================================
     Route::get('/appointments', [AppointmentController::class, 'index'])->name('appointments.index');
     Route::get('/appointments/{appointment}', [AppointmentController::class, 'show'])->name('appointments.show');
 
-    // ======================================================
     // ALL ROLES - view queue
-    // ======================================================
     Route::get('/queue', [QueueController::class, 'index'])->name('queue.index');
 
-    // ======================================================
     // ADMIN + RECEPTIONIST + DOCTOR - queue actions
-    // ======================================================
     Route::middleware('role:admin,receptionist,doctor')->group(function () {
         Route::post('/queue/call-next/{doctor}', [QueueController::class, 'callNext'])->name('queue.call-next');
         Route::patch('/queue/{queue}/done', [QueueController::class, 'markDone'])->name('queue.done');

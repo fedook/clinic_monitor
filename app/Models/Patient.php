@@ -14,7 +14,7 @@ class Patient extends Model
     ];
 
     protected $casts = [
-        'date_of_birth' => 'date', // ← add this, converts string to Carbon automatically
+        'date_of_birth' => 'date', 
     ];
 
     public function appointments()

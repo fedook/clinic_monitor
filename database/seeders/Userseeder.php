@@ -19,7 +19,7 @@ class UserSeeder extends Seeder
         ]);
         // Doctor
         User::create([
-            'name'     => 'janreb',
+            'name'     => 'Dr. Janreb',
             'email'    => 'doctor@clinic.local',
             'password' => Hash::make('password'),
             'role'     => 'doctor',
