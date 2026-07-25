@@ -170,7 +170,7 @@
             required
             minlength="8">
 
-        <button
+        <buttongit
             type="button"
             class="btn btn-outline-secondary"
             id="toggleConfirmPassword">
