@@ -57,22 +57,68 @@
                 </div>
             </div>
             <div class="mb-4">
-                <label class="form-label fw-semibold">Password</label>
-                <div class="input-group">
-                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+    <label class="form-label fw-semibold">Password</label>
+    <div class="input-group">
+        <span class="input-group-text">
+            <i class="bi bi-lock"></i>
+        </span>
+
+        <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="••••••••"
+            required
+        >
+
+        <button
+            class="btn btn-outline-secondary"
+            type="button"
+            id="togglePassword">
+            <i class="bi bi-eye"></i>
+        </button>
+    </div>
+</div>
+            <div class="mb-3 form-check d-flex justify-content-between align-items-center">
+                <div>
+                    <input type="checkbox" class="form-check-input" name="remember" id="remember">
+                    <label class="form-check-label" for="remember">Remember me</label>
                 </div>
-            </div>
-            <div class="mb-3 form-check">
-                <input type="checkbox" class="form-check-input" name="remember" id="remember">
-                <label class="form-check-label" for="remember">Remember me</label>
+                <a href="{{ route('password.forgot') }}" class="text-decoration-none small">Forgot password?</a>
             </div>
             <button type="submit" class="btn btn-primary btn-login w-100 text-white">
                 <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
             </button>
         </form>
 
-        
+        <div class="text-center mt-4 pt-3 border-top">
+            <p class="mb-2 small">Don't have an account?</p>
+            <a href="{{ route('register') }}" class="btn btn-outline-primary w-100">
+                <i class="bi bi-person-plus me-2"></i>Create Account
+            </a>
+        </div>
+    </div>
+</div>
+<script>
+    const password = document.getElementById('password');
+    const togglePassword = document.getElementById('togglePassword');
+    const icon = togglePassword.querySelector('i');
+
+    togglePassword.addEventListener('click', function () {
+        if (password.type === 'password') {
+            password.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            password.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

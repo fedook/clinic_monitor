@@ -45,9 +45,9 @@ class Appointment extends Model
     public function scopeUpcoming($query)
     {
         return $query->where('appointment_date', '>=', now())
-                     ->where('status', 'scheduled');
+->where('status', 'scheduled');
     }
-
+                     
     public function isScheduled(): bool
     {
         return $this->status === 'scheduled';
